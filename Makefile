@@ -122,7 +122,7 @@ BUILD_FLAGS  := -w -y "$(DEV_KEY)" -d $(DEVICE) -f "$(JUNGLES)" $(if $(RELEASE),
 TEST_FLAGS   := -w -y "$(DEV_KEY)" -d $(DEVICE) -f "$(JUNGLES)" --unit-test
 EXPORT_FLAGS := -e -r -w -y "$(DEV_KEY)" -f "$(JUNGLES)"
 
-.PHONY: all build sim run test sideload export fonts font-sources check-fonts icons check-icons golden check-golden \
+.PHONY: all build sim run test sideload export fonts font-sources check-fonts icons check-icons graphics check-capture golden check-golden \
         licence check-licence check-settings check check-manifests check-lite check-release test-release test-sideload \
         check-ttf2bmp check-garmin-font-scaler check-garmin-graphics-generator clean help check-help
 
@@ -358,6 +358,24 @@ check-icons:
 	@echo "Checking the launcher icons..."
 	@$(ICONS_TOOL) icons $(ICONS_README) --check
 	@"$(GRAPHICS_PYTHON)" tools/launcher_icon.py check
+
+# The captures come from the face's own code in the simulator, in CI's tester image, so Docker and
+# nothing else; on an arm64 Mac it runs emulated, about half a minute an image. Run it again
+# whenever what the face draws changes: nothing reports the images stale.
+## Capture the store gallery and the README's images into store/<edition>/graphics (needs Docker) [GRAPHICS_PYTHON]
+graphics:
+	$(require_graphics_tool)
+	@"$(GRAPHICS_PYTHON)" tools/make-graphics.py
+
+# Nothing else compiles capture/, so a change to the face that breaks it would show only at the
+# next make graphics.
+## Compile make graphics' capture build of both editions for DEVICE, into gen/ [DEVICE DEV_KEY]
+check-capture:
+	@mkdir -p gen
+	@for edition in lite premium; do \
+	  $(SUBMAKE) --no-print-directory build EDITION=$$edition \
+	    JUNGLES="monkey.jungle;graphics.jungle;$$edition.jungle" OUTPUT=gen/capture-$$edition.prg || exit 1; \
+	done
 
 ## Check that the two manifests carry their pinned ids and agree on everything else
 check-manifests:

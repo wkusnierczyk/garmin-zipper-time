@@ -1,0 +1,8 @@
+# The capture build for make graphics, and nothing else. Layered over monkey.jungle and BEFORE the
+# edition's jungle, which stays last:
+#
+#   monkeyc -f "monkey.jungle;graphics.jungle;lite.jungle" ...
+#
+# capture/Now.mc answers the clock and the scene in place of source/Now.mc's (:live) functions.
+base.sourcePath = $(base.sourcePath);capture
+base.excludeAnnotations = $(base.excludeAnnotations);live

@@ -123,6 +123,12 @@ jobs:
           HOME: /root
         run: make check-lite DEVICE=epix2pro47mm SDK_BIN=/connectiq/bin DEV_KEY=/tmp/ci_key
 
+      # Nothing else compiles capture/, which make graphics' images come from.
+      - name: Compile the capture build
+        env:
+          HOME: /root
+        run: make check-capture DEVICE=epix2pro47mm SDK_BIN=/connectiq/bin DEV_KEY=/tmp/ci_key
+
       # The stamps the steps above left are removed first, so that this proves export writes its
       # own: the manifest's version and this commit, without -dirty.
       - name: Export the store bundle of each edition

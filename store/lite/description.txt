@@ -1,0 +1,15 @@
+The time as a zipper.
+
+A zipper runs down the middle of the screen. The hour is on its left and the minute on its right, and each one's place along it is how far the day, or the hour, has come: midnight at the top, 23 at the bottom.
+
+The zipper's 60 squares are the seconds. In even minutes it opens from the top, a square a second, turning orange as it goes. In odd minutes the slider travels back up and closes it.
+
+With your wrist down the zipper is closed and grey, and only the hour and the minute change.
+
+The time is always in 24 hours, since the hour's place is its part of the day.
+
+Zipper Time is free, has no settings and asks for no permissions. Zipper Time Premium adds a horizontal zipper, other ways of showing the seconds, the zipper's direction, and colours.
+
+For round watches, AMOLED and MIP.
+
+Font credit: the numbers are drawn in Space Mono. Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono), licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). The licence is in the app: Customize, About.
