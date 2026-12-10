@@ -6,6 +6,18 @@ zipper's 60 squares show the seconds, by colour, by unzipping, or both.
 
 Status: in development; not in the Connect IQ store yet.
 
+## The face
+
+- **The hour**, red, left of the zipper, and **the minute**, white, right of it. The day runs down the
+  screen: midnight at the top, 23 at the bottom, and minutes 0 to 59 likewise. The time is always in
+  24 hours, since the hour's place is its share of the day.
+- **The zipper's 60 squares are the seconds.** In even minutes the zipper opens from the top, a square
+  a second, turning orange behind the slider; in odd minutes the slider travels back up and closes it.
+- **The numbers keep their distance** from the zipper, measured from where it stands when open.
+- **With the wrist down** there are no seconds: the zipper is closed and grey, and the numbers keep their
+  colours. On AMOLED watches with always-on, the lit pixels swap every minute, so that none is lit
+  for long (the burn-in protector turns the screen off otherwise).
+
 ## Build
 
 ```sh

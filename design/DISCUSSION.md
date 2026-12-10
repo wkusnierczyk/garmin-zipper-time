@@ -62,7 +62,7 @@ Two options were built:
 
 A measurement during the review corrected an assumption made during the design
 session. Both directions are equally continuous: every tick moves the slider one
-position and changes exactly two rows, at the minute boundaries too. They differ
+position and changes at most two rows, at the minute boundaries too. They differ
 only in where the opening sits. The choice is aesthetic. `natural` is the
 default because the physical metaphor is the stronger argument once continuity
 is off the table.
@@ -79,8 +79,8 @@ Kept top-down, for these reasons:
 - The counter-argument is real and was noted: with cumulative fill, seconds genuinely are a growing quantity, and a level rising from the bottom reads more naturally. It loses to the hours-are-primary argument.
 - Cross-linguistic work suggests vertical time mappings are language-dependent (Mandarin uses "up" for earlier). Replications are mixed and none tests a watch face. Treat this as a reasoned default, not an evidence-backed one. A few seconds of exposure with real users would settle it better than any argument here.
 
-`axisDirection` remains in the settings table as a premium toggle. It is not
-implemented in the mockups.
+`axisDirection` remains in the settings table as a premium toggle. The mockup has
+it since 2026-12-10.
 
 ### 2.7 Horizontal layout
 
@@ -110,7 +110,6 @@ explicit instruction, and is worth confirming.
 ## 3. Open questions
 
 - Whether always-on should also drop the hour and minute colours (see 2.9).
-- `axisDirection` is specified but not prototyped.
 - Exact `numberGap` at real device diameters. 12 px at D = 360 is a mockup value, not a tested one.
 - Whether the lite build should ship the horizontal layout at all, or keep it premium-only to make the upgrade concrete.
 
