@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zipper Time mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #141416;
+    --fg: #e8e6df;
+    --muted: #a3a19a;
+    --panel: #1e1e22;
+    --line: #3a3a40;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 32px 72px;
+    background: var(--bg); color: var(--fg);
+    font-family: "Space Mono", ui-monospace, Menlo, monospace;
+  }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 15px; letter-spacing: .06em; color: var(--muted); margin: 0 0 18px; font-weight: 700; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 36px; }
+  section { margin-bottom: 48px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 40px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .caption { font-size: 14px; color: var(--muted); letter-spacing: .08em; }
+  .face {
+    position: relative; width: 360px; height: 360px;
+    border-radius: 50%; background: #000; border: 8px solid #2a2a2f; overflow: hidden;
+  }
+  .sq { position: absolute; }
+  .num {
+    position: absolute; font-size: 40px; line-height: 40px; font-weight: 700;
+    font-variant-numeric: tabular-nums; white-space: pre;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; max-width: 900px; }
+  .ctl { display: flex; flex-direction: column; gap: 6px; }
+  .ctl > span { font-size: 12px; color: var(--muted); }
+  button, input, select {
+    height: 42px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel); color: var(--fg);
+    font-family: inherit; font-size: 15px; cursor: pointer;
+  }
+  input[type=number] { width: 78px; cursor: text; }
+  button.primary { background: #ff9200; color: #141416; font-weight: 700; min-width: 108px; }
+  button[aria-pressed="true"] { background: var(--fg); color: #141416; border-color: var(--fg); }
+  .clock { font-size: 18px; color: var(--muted); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .mode { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>Zipper Time</h1>
+<p class="sub">Standalone reference mockup. Implements DESIGN.md at D = 360. No build step, no dependencies.</p>
+
+<section>
+  <h2>LIVE</h2>
+  <div style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start;">
+    <div class="cell">
+      <div class="face" id="liveFace"></div>
+      <div class="clock" id="liveClock">--:--:--</div>
+      <div class="mode" id="liveMode"></div>
+    </div>
+    <div class="controls">
+      <button class="primary" id="runBtn">Stop</button>
+      <label class="ctl"><span>Hours</span><input type="number" id="inH" min="0" max="23" value="0"></label>
+      <label class="ctl"><span>Minutes</span><input type="number" id="inM" min="0" max="59" value="0"></label>
+      <button id="setBtn">Set time</button>
+      <button id="nowBtn">Now</button>
+      <div class="ctl"><span>Seconds</span>
+        <div style="display:flex; gap:8px;">
+          <button data-flag="cumulative">Cumulative</button>
+          <button data-flag="unzip">Unzipping</button>
+          <button data-flag="alternate">Alternate</button>
+        </div>
+      </div>
+      <div class="ctl"><span>Zipping direction</span>
+        <div style="display:flex; gap:8px;">
+          <button data-zip="same">Same</button>
+          <button data-zip="natural">Natural</button>
+        </div>
+      </div>
+      <div class="ctl"><span>Orientation</span>
+        <div style="display:flex; gap:8px;">
+          <button data-orient="vertical">Vertical</button>
+          <button data-orient="horizontal">Horizontal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="statics"></section>
+
+<script>
+// ---- geometry (DESIGN.md section 2) ---------------------------------------
+const D = 360, N = 60, S = D / N, C = D / 2;
+const FONT = 40, W = 56;
+const UNZIP_GAP = 2;                    // squares
+const OPEN = UNZIP_GAP * S / 2;         // per-lane outward shift
+const NUMBER_GAP = 12;
+const OFFSET = S + OPEN + NUMBER_GAP;   // centre line -> near edge of a number
+
+const COLORS = {
+  hour:    '#ff1a00',
+  minute:  '#ffffff',
+  zipper:  '#7f7f7f',
+  seconds: '#ff9200'
+};
+
+const FIGURE_SPACE = ' ';          // one digit wide, not collapsed by HTML
+const pad2  = n => String(n).padStart(2, '0');
+const padSp = n => String(n).padStart(2, FIGURE_SPACE);
+
+// ---- seconds state per square (DESIGN.md section 5) ------------------------
+// s === null means "no seconds" (low power / always-on).
+function squareState(i, s, m, o) {
+  if (s === null) return { shift: 0, lit: false };
+  const zipping = o.unzip && o.alternate && (m % 2 === 1);
+
+  if (!o.unzip) {
+    return { shift: 0, lit: o.cumulative ? i <= s : i === s };
+  }
+  if (!zipping) {                                   // unzipping from the origin
+    const shift = i < s - 1 ? OPEN : (i === s - 1 ? OPEN / 2 : 0);
+    return { shift, lit: o.cumulative && i <= s };
+  }
+  if (o.zipDir === 'same') {                        // zipping, also from the origin
+    const shift = i === s - 1 ? OPEN / 2 : (i >= s ? OPEN : 0);
+    return { shift, lit: o.cumulative && i >= s - 1 };
+  }
+  const k = N - s;                                  // natural: slider travels back
+  const shift = i < k - 1 ? OPEN : (i === k - 1 ? OPEN / 2 : 0);
+  return { shift, lit: o.cumulative && i <= k };
+}
+
+// ---- rendering --------------------------------------------------------------
+function renderFace(el, h, m, s, o) {
+  const vertical = o.orientation !== 'horizontal';
+  let html = '';
+
+  for (let i = 0; i < N; i++) {
+    const laneA = i % 2 === 0;                       // left / top lane
+    const { shift, lit } = squareState(i, s, m, o);
+    const across = laneA ? C - S - shift : C + shift;
+    const x = vertical ? across : i * S;
+    const y = vertical ? i * S : across;
+    html += `<div class="sq" style="left:${x}px;top:${y}px;width:${S}px;height:${S}px;`
+          + `background:${lit ? COLORS.seconds : COLORS.zipper}"></div>`;
+  }
+
+  if (vertical) {
+    const yMin = 24, yMax = D - 24 - FONT;
+    const hy = Math.round(yMin + (h / 23) * (yMax - yMin));
+    const my = Math.round(yMin + (m / 59) * (yMax - yMin));
+    html += `<div class="num" style="right:${D - (C - OFFSET)}px;top:${hy}px;`
+          + `text-align:right;color:${COLORS.hour}">${padSp(h)}</div>`;
+    html += `<div class="num" style="left:${C + OFFSET}px;top:${my}px;`
+          + `text-align:left;color:${COLORS.minute}">${pad2(m)}</div>`;
+  } else {
+    const xMin = 16, xMax = D - 16 - W;
+    const hx = Math.round(xMin + (h / 23) * (xMax - xMin));
+    const mx = Math.round(xMin + (m / 59) * (xMax - xMin));
+    html += `<div class="num" style="left:${hx}px;top:${C - OFFSET - FONT}px;width:${W}px;`
+          + `text-align:center;color:${COLORS.hour}">${padSp(h)}</div>`;
+    html += `<div class="num" style="left:${mx}px;top:${C + OFFSET}px;width:${W}px;`
+          + `text-align:center;color:${COLORS.minute}">${pad2(m)}</div>`;
+  }
+  el.innerHTML = html;
+}
+
+function modeLabel(m, o) {
+  if (!o.unzip) return o.cumulative ? 'cumulative' : 'one square';
+  const base = o.cumulative ? 'unzipping, coloured' : 'unzipping, no colour';
+  if (!o.alternate) return base;
+  const phase = m % 2 === 1 ? `zipping (${o.zipDir})` : 'unzipping';
+  return `${base} · ${phase}`;
+}
+
+// ---- live face --------------------------------------------------------------
+const live = {
+  h: 0, m: 0, s: 0, running: true,
+  cumulative: true, unzip: true, alternate: true,   // lite defaults
+  zipDir: 'natural', orientation: 'vertical'
+};
+(function initNow() {
+  const n = new Date();
+  live.h = n.getHours(); live.m = n.getMinutes(); live.s = n.getSeconds();
+})();
+
+const faceEl  = document.getElementById('liveFace');
+const clockEl = document.getElementById('liveClock');
+const modeEl  = document.getElementById('liveMode');
+const runBtn  = document.getElementById('runBtn');
+const inH = document.getElementById('inH'), inM = document.getElementById('inM');
+
+function paintLive() {
+  renderFace(faceEl, live.h, live.m, live.s, live);
+  clockEl.textContent = `${pad2(live.h)}:${pad2(live.m)}:${pad2(live.s)}`;
+  modeEl.textContent = modeLabel(live.m, live);
+  runBtn.textContent = live.running ? 'Stop' : 'Start';
+  document.querySelectorAll('[data-flag]').forEach(b =>
+    b.setAttribute('aria-pressed', String(!!live[b.dataset.flag])));
+  document.querySelectorAll('[data-zip]').forEach(b =>
+    b.setAttribute('aria-pressed', String(live.zipDir === b.dataset.zip)));
+  document.querySelectorAll('[data-orient]').forEach(b =>
+    b.setAttribute('aria-pressed', String(live.orientation === b.dataset.orient)));
+}
+
+setInterval(() => {
+  if (!live.running) return;
+  if (++live.s > 59) { live.s = 0; if (++live.m > 59) { live.m = 0; live.h = (live.h + 1) % 24; } }
+  paintLive();
+}, 1000);
+
+runBtn.onclick = () => { live.running = !live.running; paintLive(); };
+document.getElementById('setBtn').onclick = () => {
+  const clamp = (v, hi) => Math.max(0, Math.min(hi, Number.isNaN(v) ? 0 : v));
+  live.h = clamp(parseInt(inH.value, 10), 23);
+  live.m = clamp(parseInt(inM.value, 10), 59);
+  live.s = 0;
+  paintLive();
+};
+document.getElementById('nowBtn').onclick = () => {
+  const n = new Date();
+  live.h = n.getHours(); live.m = n.getMinutes(); live.s = n.getSeconds();
+  inH.value = live.h; inM.value = live.m;
+  paintLive();
+};
+document.querySelectorAll('[data-flag]').forEach(b =>
+  b.onclick = () => { live[b.dataset.flag] = !live[b.dataset.flag]; paintLive(); });
+document.querySelectorAll('[data-zip]').forEach(b =>
+  b.onclick = () => { live.zipDir = b.dataset.zip; paintLive(); });
+document.querySelectorAll('[data-orient]').forEach(b =>
+  b.onclick = () => { live.orientation = b.dataset.orient; paintLive(); });
+
+inH.value = live.h; inM.value = live.m;
+paintLive();
+
+// ---- static panels ----------------------------------------------------------
+const TIMES = [[6, 15, 8], [9, 41, 27], [18, 45, 52]];
+const PANELS = [
+  ['ONE SQUARE',           { cumulative: false, unzip: false }, TIMES],
+  ['CUMULATIVE',           { cumulative: true,  unzip: false }, TIMES],
+  ['UNZIPPING, NO COLOUR', { cumulative: false, unzip: true  }, TIMES],
+  ['UNZIPPING, COLOURED',  { cumulative: true,  unzip: true  }, TIMES],
+  ['ZIPPING - SAME DIRECTION (odd minute)',
+      { cumulative: true, unzip: true, alternate: true, zipDir: 'same' }, [[6,15,8],[9,41,27],[18,45,52]]],
+  ['ZIPPING - NATURAL (odd minute)',
+      { cumulative: true, unzip: true, alternate: true, zipDir: 'natural' }, [[6,15,8],[9,41,27],[18,45,52]]],
+  ['HORIZONTAL',           { cumulative: true, unzip: true, orientation: 'horizontal' }, TIMES],
+  ['ALWAYS-ON / LOW POWER (no seconds)', { cumulative: true, unzip: true }, [[6,15,null],[12,30,null],[23,59,null]]]
+];
+
+const statics = document.getElementById('statics');
+for (const [title, opts, times] of PANELS) {
+  const sec = document.createElement('section');
+  sec.innerHTML = `<h2>${title}</h2>`;
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  for (const [h, m, s] of times) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    const face = document.createElement('div');
+    face.className = 'face';
+    renderFace(face, h, m, s, Object.assign({ orientation: 'vertical', alternate: false, zipDir: 'natural' }, opts));
+    const cap = document.createElement('div');
+    cap.className = 'caption';
+    cap.textContent = s === null ? `${pad2(h)}:${pad2(m)}` : `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+    cell.append(face, cap);
+    grid.append(cell);
+  }
+  sec.append(grid);
+  statics.append(sec);
+}
+</script>
+</body>
+</html>
