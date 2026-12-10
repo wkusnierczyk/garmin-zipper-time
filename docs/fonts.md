@@ -10,7 +10,10 @@ keeps its width whatever the time.
 `resources/fonts/SpaceMono-Bold.ttf` is [Google Fonts'](https://github.com/google/fonts/tree/main/ofl/spacemono),
 at the commit the `Makefile` pins, unchanged. `make font-sources` downloads it again and holds it to
 its SHA-256. It is licensed under the SIL Open Font License 1.1, whose text is beside it,
-`resources/fonts/OFL-SpaceMono.txt`; it reserves no font name, so the bitmaps keep the typeface's.
+`resources/fonts/OFL-SpaceMono.txt`; it reserves no font name, so the bitmaps keep the typeface's. The licence asks that every copy of
+the font carry its copyright notice and the licence, so both editions do: the *About* page on the watch
+gives the notice and opens the licence in full. `make licence` writes the build's copy from the file,
+and `make check-licence` holds it to it, word for word.
 
 ## Sizes
 

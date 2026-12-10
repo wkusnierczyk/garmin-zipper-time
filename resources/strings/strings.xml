@@ -10,4 +10,65 @@
     <string id="AppVersion">Unknown</string>
     <string id="AppCommit">Unknown</string>
 
+    <!-- The settings (design/DESIGN.md section 7): each one's name, then their values' names, on the
+         phone and in the watch's menu alike. Lite has them too: its menu shows Premium's
+         settings, locked. -->
+    <string id="SettingOrientation">Orientation</string>
+    <string id="SettingCumulative">Cumulative colour</string>
+    <string id="SettingUnzip">Unzipping</string>
+    <string id="SettingAlternate">Alternate</string>
+    <string id="SettingZipDirection">Zipping direction</string>
+    <string id="SettingAxisDirection">Axis direction</string>
+    <string id="SettingHourColor">Hour colour</string>
+    <string id="SettingMinuteColor">Minute colour</string>
+    <string id="SettingZipperColor">Zipper colour</string>
+    <string id="SettingSecondsColor">Seconds colour</string>
+    <string id="SettingUnzipGap">Zipper opening</string>
+    <string id="SettingNumberGap">Number distance</string>
+
+    <string id="Off">Off</string>
+    <string id="On">On</string>
+    <string id="Vertical">Vertical</string>
+    <string id="Horizontal">Horizontal</string>
+    <string id="Natural">Natural</string>
+    <string id="Same">Same as unzipping</string>
+    <string id="Normal">Normal</string>
+    <string id="Inverted">Inverted</string>
+    <string id="Red">Red</string>
+    <string id="Orange">Orange</string>
+    <string id="Yellow">Yellow</string>
+    <string id="Green">Green</string>
+    <string id="Teal">Teal</string>
+    <string id="Cyan">Cyan</string>
+    <string id="Blue">Blue</string>
+    <string id="Purple">Purple</string>
+    <string id="Pink">Pink</string>
+    <string id="White">White</string>
+    <string id="LightGrey">Light grey</string>
+    <string id="Grey">Grey</string>
+    <string id="DarkGrey">Dark grey</string>
+    <string id="OneSquare">One square</string>
+    <string id="TwoSquares">Two squares</string>
+    <string id="Closest">Closest</string>
+    <string id="Close">Close</string>
+    <string id="Medium">Medium</string>
+    <string id="Far">Far</string>
+    <string id="Farthest">Farthest</string>
+
+    <!-- A value in Lite's menu, $1$, marked as a setting Premium has. -->
+    <string id="PremiumValue">$1$ · Premium</string>
+
+    <!-- The About page. The copyright is the first line of resources/fonts/OFL-SpaceMono.txt, word
+         for word (make check-licence). -->
+    <string id="About">About</string>
+    <string id="AboutSubLabel">Version and credits</string>
+    <string id="AboutVersion">Version</string>
+    <string id="AboutBuild">Build</string>
+    <string id="AboutFont">Font</string>
+    <string id="AboutFontName">Space Mono</string>
+    <string id="AboutFontCopyright">Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)</string>
+    <string id="AboutLicence">Licence</string>
+    <string id="AboutLicenceName">SIL Open Font License 1.1</string>
+    <string id="AboutLicenceSelect">Select to read</string>
+
 </resources>

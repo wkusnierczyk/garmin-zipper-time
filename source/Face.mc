@@ -27,6 +27,12 @@ class Face extends WatchUi.WatchFace {
         _settings = settings;
     }
 
+    // Other settings from the next update on: the layout follows them.
+    function use(settings as Settings) as Void {
+        _settings = settings;
+        _layout = null;
+    }
+
     // Seconds are drawn in high power alone, so a change of power is a change of scene: drawn at
     // once, rather than at the next minute.
     function onEnterSleep() as Void {

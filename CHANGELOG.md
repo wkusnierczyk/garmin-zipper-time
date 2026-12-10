@@ -11,3 +11,6 @@ read `## X.Y.Z -- YYYY-MM-DD`, which `tools/release-notes.py` parses.
   and up on Connect IQ 5 or newer.
 - The face: the hour and the minute along a zipper whose 60 squares show the seconds, opening in even
   minutes and closing in odd ones; no seconds with the wrist down.
+- Premium's settings, in the phone app and on the watch: orientation, the seconds' colour and unzipping,
+  the axis, four colours and two distances. Lite's menu shows them, locked.
+- An *About* page in both editions: the version, the build, and the typeface's credit and licence.

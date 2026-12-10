@@ -1,0 +1,117 @@
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://developer.garmin.com/downloads/connect-iq/resources.xsd">
+
+    <!-- The phone's settings screen: the watch menu's settings, in its order, with its names and
+         values (Options.mc; make check-settings). -->
+    <setting propertyKey="@Properties.orientation" title="@Strings.SettingOrientation">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Vertical</listEntry>
+            <listEntry value="1">@Strings.Horizontal</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.cumulative" title="@Strings.SettingCumulative">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.unzip" title="@Strings.SettingUnzip">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.alternate" title="@Strings.SettingAlternate">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.zipDirection" title="@Strings.SettingZipDirection">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Natural</listEntry>
+            <listEntry value="1">@Strings.Same</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.axisDirection" title="@Strings.SettingAxisDirection">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Normal</listEntry>
+            <listEntry value="1">@Strings.Inverted</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.hourColor" title="@Strings.SettingHourColor">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Red</listEntry>
+            <listEntry value="1">@Strings.Orange</listEntry>
+            <listEntry value="2">@Strings.Yellow</listEntry>
+            <listEntry value="3">@Strings.Green</listEntry>
+            <listEntry value="4">@Strings.Teal</listEntry>
+            <listEntry value="5">@Strings.Cyan</listEntry>
+            <listEntry value="6">@Strings.Blue</listEntry>
+            <listEntry value="7">@Strings.Purple</listEntry>
+            <listEntry value="8">@Strings.Pink</listEntry>
+            <listEntry value="9">@Strings.White</listEntry>
+            <listEntry value="10">@Strings.LightGrey</listEntry>
+            <listEntry value="11">@Strings.Grey</listEntry>
+            <listEntry value="12">@Strings.DarkGrey</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.minuteColor" title="@Strings.SettingMinuteColor">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Red</listEntry>
+            <listEntry value="1">@Strings.Orange</listEntry>
+            <listEntry value="2">@Strings.Yellow</listEntry>
+            <listEntry value="3">@Strings.Green</listEntry>
+            <listEntry value="4">@Strings.Teal</listEntry>
+            <listEntry value="5">@Strings.Cyan</listEntry>
+            <listEntry value="6">@Strings.Blue</listEntry>
+            <listEntry value="7">@Strings.Purple</listEntry>
+            <listEntry value="8">@Strings.Pink</listEntry>
+            <listEntry value="9">@Strings.White</listEntry>
+            <listEntry value="10">@Strings.LightGrey</listEntry>
+            <listEntry value="11">@Strings.Grey</listEntry>
+            <listEntry value="12">@Strings.DarkGrey</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.zipperColor" title="@Strings.SettingZipperColor">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Red</listEntry>
+            <listEntry value="1">@Strings.Orange</listEntry>
+            <listEntry value="2">@Strings.Yellow</listEntry>
+            <listEntry value="3">@Strings.Green</listEntry>
+            <listEntry value="4">@Strings.Teal</listEntry>
+            <listEntry value="5">@Strings.Cyan</listEntry>
+            <listEntry value="6">@Strings.Blue</listEntry>
+            <listEntry value="7">@Strings.Purple</listEntry>
+            <listEntry value="8">@Strings.Pink</listEntry>
+            <listEntry value="9">@Strings.White</listEntry>
+            <listEntry value="10">@Strings.LightGrey</listEntry>
+            <listEntry value="11">@Strings.Grey</listEntry>
+            <listEntry value="12">@Strings.DarkGrey</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.secondsColor" title="@Strings.SettingSecondsColor">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Red</listEntry>
+            <listEntry value="1">@Strings.Orange</listEntry>
+            <listEntry value="2">@Strings.Yellow</listEntry>
+            <listEntry value="3">@Strings.Green</listEntry>
+            <listEntry value="4">@Strings.Teal</listEntry>
+            <listEntry value="5">@Strings.Cyan</listEntry>
+            <listEntry value="6">@Strings.Blue</listEntry>
+            <listEntry value="7">@Strings.Purple</listEntry>
+            <listEntry value="8">@Strings.Pink</listEntry>
+            <listEntry value="9">@Strings.White</listEntry>
+            <listEntry value="10">@Strings.LightGrey</listEntry>
+            <listEntry value="11">@Strings.Grey</listEntry>
+            <listEntry value="12">@Strings.DarkGrey</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.unzipGap" title="@Strings.SettingUnzipGap">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.OneSquare</listEntry>
+            <listEntry value="1">@Strings.TwoSquares</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.numberGap" title="@Strings.SettingNumberGap">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Closest</listEntry>
+            <listEntry value="1">@Strings.Close</listEntry>
+            <listEntry value="2">@Strings.Medium</listEntry>
+            <listEntry value="3">@Strings.Far</listEntry>
+            <listEntry value="4">@Strings.Farthest</listEntry>
+        </settingConfig>
+    </setting>
+
+</settings>

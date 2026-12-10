@@ -24,8 +24,8 @@ centred on the screen.
   and Venu X1 and the Instincts' semi-octagons would need a layout of their own.
 - **AMOLED and MIP both.** The face is a few solid shapes in four colours, with no gradient and no
   transparency, so 64 colours are enough. A MIP screen draws each colour as the nearest of its 64:
-  the default orange `#FF9200` as `#FFAA00`, red `#FF1A00` as `#FF0000`, grey `#7F7F7F` as a
-  neighbouring grey.
+  the default orange `#FF9200` as `#FFAA00`, red `#FF1A00` as `#FF0000`, grey `#7F7F7F` as
+  `#555555`, so that there the zipper is darker, and *Grey* and *Dark grey* are one colour.
 - **At least 240 px.** The squares are an even number of pixels, so that the half-open row sits on
   whole pixels. Below 240 px that leaves 2 px squares, and a 120 px zipper on a 218 px screen
   (Forerunner 255S).

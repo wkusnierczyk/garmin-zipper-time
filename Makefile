@@ -115,7 +115,7 @@ TEST_FLAGS   := -w -y "$(DEV_KEY)" -d $(DEVICE) -f "$(JUNGLES)" --unit-test
 EXPORT_FLAGS := -e -r -w -y "$(DEV_KEY)" -f "$(JUNGLES)"
 
 .PHONY: all build sim run test sideload export fonts font-sources check-fonts icons check-icons golden check-golden \
-        check check-manifests check-lite test-sideload \
+        licence check-licence check-settings check check-manifests check-lite test-sideload \
         check-ttf2bmp check-garmin-font-scaler check-garmin-graphics-generator clean help check-help
 
 ## The default: build [DEVICE EDITION DEV_KEY]
@@ -297,6 +297,19 @@ golden:
 check-golden:
 	@node tools/make-golden.mjs --check
 
+## Regenerate the licence's text in the build from resources/fonts/OFL-SpaceMono.txt
+licence:
+	@python3 tools/make-licence.py
+
+## Check that the build carries the typeface's licence and copyright line, word for word
+check-licence:
+	@python3 tools/make-licence.py --check
+
+## Check that the spec, the watch's menu, the phone's screen and the properties have the same settings
+check-settings:
+	@echo "Checking the settings..."
+	@python3 tools/check-settings.py
+
 # The launcher icons: their size is a per-device property, so the icons and the per-product
 # mapping in monkey.jungle are generated from the manifest and the device definitions by
 # garmin-graphics-generator's icons command, with tools/launcher_icon.py drawing. The store
@@ -356,8 +369,8 @@ test-sideload:
 	@python3 tools/test-sideload.py
 
 # Every check that needs no SDK, so it runs on a bare clone (with Node, for check-golden).
-## Run the consistency checks: the manifests, the fonts, the golden values, the tests of the tools, and the help
-check: check-manifests check-fonts check-golden test-sideload check-help
+## Run the consistency checks: the manifests, the fonts, the golden values, the licence, the settings, the tests of the tools, and the help
+check: check-manifests check-fonts check-golden check-licence check-settings test-sideload check-help
 
 ## Remove build output
 clean:
