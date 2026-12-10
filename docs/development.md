@@ -27,6 +27,27 @@ into `source/tests/Golden.mc`: every square of every second of every mode, and e
 tests hold the watch to it, and `make check-golden` fails when the mockup has moved on. Change the
 design there first, then the face.
 
+## CI
+
+`.github/workflows/build.yml` runs on every push to `main` and `dev-*` and on every pull request: the
+checks, both editions for every screen size, both store bundles, and each edition's tests on four
+watches. It runs in `ghcr.io/wkusnierczyk/connectiq-tester`, a private image with the SDK and the device
+definitions, which has to grant this repository read access.
+
+## Releases
+
+A `v*` tag on `main` makes a draft GitHub release with both editions' signed bundles
+(`.github/workflows/release.yml`). Before tagging:
+
+1. Give each edition that changed its new version in its manifest, and write
+   `store/<edition>/whats-new-<version>.txt` for it.
+2. Give `CHANGELOG.md` a `## X.Y.Z -- YYYY-MM-DD` section.
+3. `make check-release VERSION=X.Y.Z` says what is still missing.
+
+The signing key is the `DEVELOPER_KEY` secret of the `release` environment, whose only deployment rule
+admits `v*` tags: base64 of the DER key, `base64 < developer_key | gh secret set DEVELOPER_KEY --env
+release`. Uploading a bundle to the Connect IQ store is done by hand, and publishes at once.
+
 ## Editions
 
 One source tree builds two apps, each with its own manifest, application id and name.
