@@ -1,0 +1,14 @@
+<resources>
+
+    <!-- The size is the one at the reference resolution, 416 x 416 (resolutions.json);
+         garmin-font-scaler derives the others. It is the spec's FONT, a ninth of the screen
+         (design/DESIGN.md section 2: 40 at 360), at every resolution, which make check-fonts
+         holds. See docs/fonts.md. -->
+    <fonts>
+        <font id="Number" filename="SpaceMono-Bold-46.fnt" antialias="true" />
+    </fonts>
+
+    <jsonData id="FontCharsets" filename="charsets.json"/>
+    <jsonData id="ScreenResolutions" filename="resolutions.json" />
+
+</resources>
