@@ -2,7 +2,7 @@
 
 Status: design settled in mockups; ready for implementation  
 Target: round display, diameter `D` px  
-Reference mockup: `D = 360` (see `mockups/zipper-mockup.html`)
+Reference mockup: `D = 360` (see `zipper-time-mockup.html`)
 
 ## 1. Concept
 
@@ -156,4 +156,4 @@ The Lite column lists the fixed values in the lite version, which are also the p
 - **Alignment.** Right-justify hours at `C − offset` (vertical). Space padding only aligns in a monospaced font. In the mockup, a figure space (U+2007) keeps the digit column fixed.
 - **Seconds updates.** Per-second redraws are only available in high-power mode, so seconds rendering is gated on it. If you use a partial-update path in low power, section 6 still applies: no seconds.
 - **Rollover.** Everything changes on the `:00` tick: the minute advances, and the zipper either snaps shut (`alternate` off) or turns around (`alternate` on). At `:59 → :00` of the hour, the minute number also jumps back to the start of the axis.
-- **Reference implementation.** `mockups/zipper-mockup.html` is a standalone vanilla-JS page implementing every rule in this document. Where prose and mockup disagree, treat the mockup as the intended behaviour and fix the prose.
+- **Reference implementation.** `zipper-time-mockup.html` is a standalone vanilla-JS page implementing every rule in this document. Where prose and mockup disagree, treat the mockup as the intended behaviour and fix the prose.
