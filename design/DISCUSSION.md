@@ -62,7 +62,7 @@ Two options were built:
 
 A measurement during the review corrected an assumption made during the design
 session. Both directions are equally continuous: every tick moves the slider one
-position and changes exactly two rows, at the minute boundaries too. They differ
+position and changes at most two rows, at the minute boundaries too. They differ
 only in where the opening sits. The choice is aesthetic. `natural` is the
 default because the physical metaphor is the stronger argument once continuity
 is off the table.

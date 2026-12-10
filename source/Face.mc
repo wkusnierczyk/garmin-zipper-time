@@ -55,10 +55,13 @@ class Face extends WatchUi.WatchFace {
         var layout = prepare(dc);
         var burnIn = scene == Scene.ALWAYS_ON;
         var state = (scene == Scene.HIGH_POWER) ? Zipper.at(minute, second, _settings) : Zipper.closed();
-        drawZipper(dc, layout, state, burnIn && now % 2 == 1);
+        // The numbers first, then the zipper: a number's mask covers its whole line, taller than its
+        // digits, and with a horizontal zipper close by would reach over the squares.
+        //
         // 24-hour time always: the hour's place is its part of the day, midnight at 0.
         drawNumber(dc, layout, layout.hour(hour, _cell), hour.format("%d"), _settings.hourColour, burnIn, now);
         drawNumber(dc, layout, layout.minute(minute, _cell), minute.format("%02d"), _settings.minuteColour, burnIn, now);
+        drawZipper(dc, layout, state, burnIn && now % 2 == 1);
     }
 
     private function prepare(dc as Graphics.Dc) as Layout {
@@ -79,7 +82,7 @@ class Face extends WatchUi.WatchFace {
     // The unlit squares, then the lit ones, so that the colour is set twice and not 60 times.
     private function drawZipper(dc as Graphics.Dc, layout as Layout, state as Zipper.State, swapped as Boolean) as Void {
         for (var lit = 0; lit < 2; lit++) {
-            dc.setColor(lit == 1 ? _settings.secondsColour : _settings.zipperColour, Graphics.COLOR_TRANSPARENT);
+            setColour(dc, lit == 1 ? _settings.secondsColour : _settings.zipperColour);
             for (var i = 0; i < Zipper.SQUARES; i++) {
                 if (state.lit(i) == (lit == 1)) {
                     var corner = layout.corner(i, state.shift(i), swapped);
@@ -97,7 +100,7 @@ class Face extends WatchUi.WatchFace {
             return;
         }
         var top = layout.baseline(at[1]) - _ascent;
-        dc.setColor(colour, Graphics.COLOR_TRANSPARENT);
+        setColour(dc, colour);
         drawText(dc, at[0], top, font, text);
         if (burnIn) {
             // A pixel more each side: the renderer may place a glyph a pixel off.
@@ -105,8 +108,12 @@ class Face extends WatchUi.WatchFace {
         }
     }
 
-    // The three calls that put a pixel on the screen or take one off, apart so that a test's face
-    // can record them (FaceTest).
+    // The calls that put a pixel on the screen or take one off, and the colour they do it in, apart
+    // so that a test's face can record them (FaceTest).
+    function setColour(dc as Graphics.Dc, colour as Number) as Void {
+        dc.setColor(colour, Graphics.COLOR_TRANSPARENT);
+    }
+
     function fillSquare(dc as Graphics.Dc, x as Number, y as Number, side as Number) as Void {
         dc.fillRectangle(x, y, side, side);
     }

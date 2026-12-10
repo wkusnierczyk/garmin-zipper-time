@@ -167,6 +167,10 @@ module Golden {
     const OPEN = [965268, 660770, 575318, 135907] as Array<Number>;
     const SWAPPED = [447556, 143058, 236036, 796628] as Array<Number>;
 
+    // Across the axis, for each: the hour's right edge and the minute's left one beside a vertical
+    // zipper, their boxes' tops beside a horizontal one, and a horizontal box's width.
+    const ACROSS = [[156, 204, 0], [156, 204, 0], [116, 204, 56], [116, 204, 56]] as Array<Array<Number>>;
+
     // Where each hour's and each minute's box starts along the axis.
     function hours(axis as Number) as Array<Number> {
         if (axis == 0) {
