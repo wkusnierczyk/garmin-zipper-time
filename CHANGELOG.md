@@ -14,3 +14,4 @@ read `## X.Y.Z -- YYYY-MM-DD`, which `tools/release-notes.py` parses.
 - Premium's settings, in the phone app and on the watch: orientation, the seconds' colour and unzipping,
   the axis, four colours and two distances. Lite's menu shows them, locked.
 - An *About* page in both editions: the version, the build, and the typeface's credit and licence.
+- The launcher icon, drawn at each watch's own size.
