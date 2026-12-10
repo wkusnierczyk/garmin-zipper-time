@@ -35,12 +35,19 @@ One source tree builds two apps, each with its own manifest, application id and 
 |:--|:--|:--|
 | Jungles | `monkey.jungle;lite.jungle` | `monkey.jungle;premium.jungle` |
 | Manifest | `manifest.xml` | `manifest-premium.xml` |
-| Adds | | `premium/source`, `premium/resources-base` |
+| Adds | | `premium/resources-base`: its name, the settings' properties and the phone's screen |
 
 `monkey.jungle` holds what they share and names no manifest, so it does not build alone. Code asks
 `Edition.isPremium()`. `make check-manifests` holds the manifests to their pinned ids and to each
 other, and `make check-lite` proves that Lite's release build does not depend on any Premium-only
 file.
+
+## Settings
+
+`source/utils/Options.mc` is the list: the settings, their order, names, values and defaults. Add one
+there, in the spec's table ([`design/DESIGN.md`](../design/DESIGN.md), section 7), in Premium's
+`properties.xml` and `settings.xml`, and in `resources/strings`; `make check-settings` fails until they
+agree.
 
 ## Layout
 

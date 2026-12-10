@@ -18,6 +18,29 @@ Status: in development; not in the Connect IQ store yet.
   colours. On AMOLED watches with always-on, the lit pixels swap every minute, so that none is lit
   for long (the burn-in protector turns the screen off otherwise).
 
+## Editions
+
+**Lite** is free, and draws the face as above. **Premium** adds the settings, in the Connect IQ phone app
+and on the watch (*Customize*, with the face selected); until one is changed, it looks exactly like Lite.
+
+| Setting | Values | Default |
+|:--|:--|:--|
+| Orientation | Vertical; Horizontal: the hour above the zipper, the minute below, 0 at the left | Vertical |
+| Cumulative colour | Off; On: the squares the second has passed are coloured | On |
+| Unzipping | Off; On: the zipper opens as the seconds pass | On |
+| Alternate | Off: it snaps shut on the minute; On: odd minutes close it | On |
+| Zipping direction | Natural: back the way it came; Same as unzipping: from the start again | Natural |
+| Axis direction | Normal: 0 at the top or left; Inverted: at the bottom or right | Normal |
+| Hour, minute, zipper and seconds colour | Thirteen colours each | Red, white, grey, orange |
+| Zipper opening | One square; Two squares | Two squares |
+| Number distance | Closest, Close, Medium, Far, Farthest | Medium |
+
+With *Unzipping* and *Cumulative colour* both off, one square marks the second. *Alternate* needs
+*Unzipping*, and *Zipping direction* needs *Alternate*.
+
+Lite's menu on the watch shows the same settings, marked as Premium's, and they do nothing there. Both
+menus end with *About*: the version, the build and the typeface's credit and licence.
+
 ## Build
 
 ```sh
