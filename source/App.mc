@@ -7,6 +7,8 @@ import Toybox.Lang;
 class App extends Application.AppBase {
 
     private var _face as Face? = null;
+    // The settings menu, once opened: it shows a change made on the phone too.
+    private var _menu as SettingsMenu? = null;
 
     function initialize() {
         AppBase.initialize();
@@ -22,7 +24,8 @@ class App extends Application.AppBase {
     function getSettingsView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] or Null {
         var premium = Edition.isPremium();
         var menu = new SettingsMenu(premium);
-        return [menu, new SettingsMenuDelegate(menu, premium)];
+        _menu = menu;
+        return [menu, new SettingsMenuDelegate(menu, premium, method(:onSettingsChanged))];
     }
 
     // A setting changed, on the phone or in the menu above.
@@ -30,6 +33,10 @@ class App extends Application.AppBase {
         var face = _face;
         if (face != null) {
             face.use(Options.settings(Edition.isPremium()));
+        }
+        var menu = _menu;
+        if (menu != null) {
+            menu.refresh();
         }
         WatchUi.requestUpdate();
     }

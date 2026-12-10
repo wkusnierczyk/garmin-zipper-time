@@ -163,7 +163,7 @@ The Lite column lists the fixed values in the lite version, which are also the p
 
 Every setting can be changed in the Connect IQ phone app and in the face's own menu on the watch, in the table's order, with the same names. Lite's menu shows the same rows, each marked `· Premium`, and select does nothing on them; Lite has no settings in the phone app. The menu's last row, *About*, opens the version, the build and the typeface's credit, and from there its licence.
 
-- **Colours** are picked from thirteen: red `#FF1A00`, orange `#FF9200`, yellow `#FFD500`, green `#3CD200`, teal `#00C8A0`, cyan `#00BEFF`, blue `#2864FF`, purple `#9650FF`, pink `#FF50AA`, white, light grey `#BFBFBF`, grey `#7F7F7F` and dark grey `#555555`.
+- **Colours** are picked from thirteen: red `#FF1A00`, orange `#FF9200`, yellow `#FFD500`, green `#3CD200`, teal `#00C8A0`, cyan `#00BEFF`, blue `#2864FF`, purple `#9650FF`, pink `#FF50AA`, white `#FFFFFF`, light grey `#BFBFBF`, grey `#7F7F7F` and dark grey `#555555`. A 64-colour MIP screen draws grey as dark grey.
 - **`unzipGap`** is one square or two. At one, the half step of a 6 px square is 1.5 px, and is drawn as 1.
 - **`numberGap`** is one of 4, 8, 12, 18 and 24, at D = 360. Every number stays on the screen at 24, in both orientations.
 

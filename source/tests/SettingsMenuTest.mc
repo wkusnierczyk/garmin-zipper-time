@@ -7,6 +7,18 @@ import Toybox.Lang;
 // A watch face's tests cannot push a view, so About's row is checked to be there and its page in
 // TextPageTest.
 (:test)
+class Changes {
+
+    var count as Number = 0;
+
+    function changed() as Void {
+        count++;
+    }
+
+}
+
+
+(:test)
 class SettingsMenuTest {
 
     (:test)
@@ -28,7 +40,8 @@ class SettingsMenuTest {
     (:test)
     static function litesRowsAreMarkedAndInert(logger as Test.Logger) as Boolean {
         var menu = new SettingsMenu(false);
-        var delegate = new SettingsMenuDelegate(menu, false);
+        var changes = new Changes();
+        var delegate = new SettingsMenuDelegate(menu, false, changes.method(:changed));
         for (var i = 0; i < Options.KEYS.size(); i++) {
             var item = menu.getItem(i);
             if (item == null) {
@@ -40,13 +53,15 @@ class SettingsMenuTest {
             Test.assertEqual(item.getSubLabel() as String, label);
         }
         Test.assertEqual(menu.valueOf(Options.ORIENTATION), "Vertical · Premium");
+        Test.assertEqualMessage(changes.count, 0, "and the face is told of nothing");
         return true;
     }
 
     (:test :premium)
     static function selectStepsPremiumsRows(logger as Test.Logger) as Boolean {
         var menu = new SettingsMenu(true);
-        var delegate = new SettingsMenuDelegate(menu, true);
+        var changes = new Changes();
+        var delegate = new SettingsMenuDelegate(menu, true, changes.method(:changed));
         var key = Options.ORIENTATION;
         var before = Application.Properties.getValue(key);
         Application.Properties.setValue(key, 0);
@@ -60,6 +75,30 @@ class SettingsMenuTest {
         Application.Properties.setValue(key, before as Application.Properties.ValueType);
         Test.assertEqual(label, "Horizontal");
         Test.assertEqual(stored, 1);
+        Test.assertEqualMessage(changes.count, 1, "the face is told");
+        return true;
+    }
+
+    // The app's own menu and callback, as the system uses them: a change on the phone while the
+    // menu is open shows there, so that select steps from what is stored.
+    (:test :premium)
+    static function aChangeOnThePhoneShowsInTheOpenMenu(logger as Test.Logger) as Boolean {
+        var app = Application.getApp() as App;
+        var key = Options.ORIENTATION;
+        var before = Application.Properties.getValue(key);
+        Application.Properties.setValue(key, 0);
+        var views = app.getSettingsView();
+        var item = (views == null) ? null : (views[0] as SettingsMenu).getItem(0);
+        if (item == null) {
+            return false;
+        }
+        var first = item.getSubLabel() as String;
+        Application.Properties.setValue(key, 1);
+        app.onSettingsChanged();
+        var second = item.getSubLabel() as String;
+        Application.Properties.setValue(key, before as Application.Properties.ValueType);
+        Test.assertEqual(first, "Vertical");
+        Test.assertEqual(second, "Horizontal");
         return true;
     }
 

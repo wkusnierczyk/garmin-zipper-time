@@ -44,9 +44,11 @@ A `v*` tag on `main` makes a draft GitHub release with both editions' signed bun
 2. Give `CHANGELOG.md` a `## X.Y.Z -- YYYY-MM-DD` section.
 3. `make check-release VERSION=X.Y.Z` says what is still missing.
 
-The signing key is the `DEVELOPER_KEY` secret of the `release` environment, whose only deployment rule
-admits `v*` tags: base64 of the DER key, `base64 < developer_key | gh secret set DEVELOPER_KEY --env
-release`. Uploading a bundle to the Connect IQ store is done by hand, and publishes at once.
+The signing key is to be the `DEVELOPER_KEY` secret of a `release` environment whose only deployment
+rule admits `v*` tags; set both up before the first tag. The secret is base64 of the DER key:
+`base64 < developer_key | gh secret set DEVELOPER_KEY --env release`.
+
+Uploading a bundle to the Connect IQ store is done by hand, and publishes at once.
 
 ## Editions
 

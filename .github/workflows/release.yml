@@ -1,4 +1,4 @@
-# The release, adapted from Zipper Time's release.yml. A v* tag push becomes a draft GitHub
+# The release, adapted from Heartrate Time's release.yml. A v* tag push becomes a draft GitHub
 # release with both editions' signed store bundles attached, each at its own manifest's version
 # (tools/release-notes.py lists them). The only place the real developer key is involved.
 #
@@ -65,7 +65,7 @@ jobs:
       - name: Check the tag against the manifests, CHANGELOG.md and the store texts
         id: check
         run: |
-          tools/release-notes.py "$GITHUB_REF_NAME" -o notes.md -b bundles.json
+          python3 tools/release-notes.py "$GITHUB_REF_NAME" -o notes.md -b bundles.json
           echo "bundles=$(cat bundles.json)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
@@ -199,11 +199,9 @@ jobs:
           path: artifacts
           merge-multiple: true
 
-      # Exactly the bundles the version check listed, one per released edition at its
-      # manifest's version, and nothing else: a missing edition, a bundle under
-      # or a bundle under another name
-      # stops the release before it is created. The glob below would attach all of
-      # them without a word.
+      # Exactly the bundles the version check listed, one per edition at its manifest's version,
+      # and nothing else: a missing one, or one under another name, stops the release before it
+      # is created. The glob below would attach whatever is there without a word.
       - name: Check the bundles are the released editions'
         shell: bash
         env:

@@ -33,9 +33,8 @@ class SettingsMenu extends WatchUi.Menu2 {
         return _premium ? value : Lang.format(Application.loadResource(Rez.Strings.PremiumValue) as String, [value]);
     }
 
-    // The values again, for a change made on the phone while the menu was covered.
-    function onShow() as Void {
-        Menu2.onShow();
+    // Every row's value again, after any change: here, or on the phone while the menu is open.
+    function refresh() as Void {
         for (var i = 0; i < Options.KEYS.size(); i++) {
             var item = getItem(i);
             if (item != null) {
@@ -51,11 +50,14 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     private var _menu as SettingsMenu;
     private var _premium as Boolean;
+    private var _changed as Method() as Void;
 
-    function initialize(menu as SettingsMenu, premium as Boolean) {
+    // changed is told of every change made here.
+    function initialize(menu as SettingsMenu, premium as Boolean, changed as Method() as Void) {
         Menu2InputDelegate.initialize();
         _menu = menu;
         _premium = premium;
+        _changed = changed;
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
@@ -67,9 +69,10 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         }
         if (_premium) {
             Options.step(key);
-            item.setSubLabel(_menu.valueOf(key));
-            // onSettingsChanged is for a change from the phone; one made here is passed on by hand.
-            (Application.getApp() as App).onSettingsChanged();
+            _menu.refresh();
+            // The system calls onSettingsChanged for a change from the phone; one made here is
+            // passed on by hand.
+            _changed.invoke();
         }
     }
 
