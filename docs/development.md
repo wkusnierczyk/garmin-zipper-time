@@ -19,6 +19,14 @@ make check                       # every consistency check that needs no SDK
 Every build is signed. `DEV_KEY` defaults to `../garmin-keys/developer_key`, beside the checkout; the
 SDK's documentation says how to make one. The key never enters the repository.
 
+## Tests
+
+The unit tests (`source/tests/`) run in the simulator. The mockup is the face's reference
+implementation, so `make golden` runs the mockup's own functions in Node and writes what they compute
+into `source/tests/Golden.mc`: every square of every second of every mode, and every number's place. The
+tests hold the watch to it, and `make check-golden` fails when the mockup has moved on. Change the
+design there first, then the face.
+
 ## Editions
 
 One source tree builds two apps, each with its own manifest, application id and name.

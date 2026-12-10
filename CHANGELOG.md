@@ -9,3 +9,5 @@ read `## X.Y.Z -- YYYY-MM-DD`, which `tools/release-notes.py` parses.
 
 - The project: two editions, Lite and Premium, from one source tree, for every round watch of 240 px
   and up on Connect IQ 5 or newer.
+- The face: the hour and the minute along a zipper whose 60 squares show the seconds, opening in even
+  minutes and closing in odd ones; no seconds with the wrist down.

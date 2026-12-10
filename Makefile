@@ -114,7 +114,7 @@ BUILD_FLAGS  := -w -y "$(DEV_KEY)" -d $(DEVICE) -f "$(JUNGLES)" $(if $(RELEASE),
 TEST_FLAGS   := -w -y "$(DEV_KEY)" -d $(DEVICE) -f "$(JUNGLES)" --unit-test
 EXPORT_FLAGS := -e -r -w -y "$(DEV_KEY)" -f "$(JUNGLES)"
 
-.PHONY: all build sim run test sideload export fonts font-sources check-fonts icons check-icons \
+.PHONY: all build sim run test sideload export fonts font-sources check-fonts icons check-icons golden check-golden \
         check check-manifests check-lite test-sideload \
         check-ttf2bmp check-garmin-font-scaler check-garmin-graphics-generator clean help check-help
 
@@ -287,6 +287,16 @@ check-fonts:
 	@echo "Checking the fonts..."
 	@python3 tools/check-font-config.py
 
+# The mockup is the face's reference implementation: the unit tests compare the watch's layout and
+# every second of every mode with what the mockup's own functions compute. Needs Node, no SDK.
+## Regenerate source/tests/Golden.mc from the mockup (needs node)
+golden:
+	@node tools/make-golden.mjs
+
+## Check that source/tests/Golden.mc is what the mockup computes (needs node)
+check-golden:
+	@node tools/make-golden.mjs --check
+
 # The launcher icons: their size is a per-device property, so the icons and the per-product
 # mapping in monkey.jungle are generated from the manifest and the device definitions by
 # garmin-graphics-generator's icons command, with tools/launcher_icon.py drawing. The store
@@ -345,9 +355,9 @@ test-sideload:
 	@echo "Testing the device log step of sideload..."
 	@python3 tools/test-sideload.py
 
-# Every check that needs no SDK, so it runs on a bare clone.
-## Run the consistency checks: the manifests, the fonts, the tests of the tools, and the help
-check: check-manifests check-fonts test-sideload check-help
+# Every check that needs no SDK, so it runs on a bare clone (with Node, for check-golden).
+## Run the consistency checks: the manifests, the fonts, the golden values, the tests of the tools, and the help
+check: check-manifests check-fonts check-golden test-sideload check-help
 
 ## Remove build output
 clean:

@@ -116,7 +116,7 @@ The slider travels back toward the origin, like a jacket zipper. In an odd minut
 
 #### 5.3.3 Continuity of the two directions
 
-Both are equally smooth. Every tick in either direction moves the slider one position, which changes exactly two rows: the row behind the slider goes half-open to fully open (or the reverse), and the slider row goes closed to half-open (or the reverse). That holds at the minute boundaries too. The one-way mode of 5.2 is the only discontinuous one: at `:59 → :00` it changes 59 rows at once.
+Both are equally smooth. Every tick in either direction moves the slider one position, which changes at most two rows: the row behind the slider goes half-open to fully open (or the reverse), and the slider row goes closed to half-open (or the reverse). At the minute boundaries too, no more than two rows change; with `same`, one of them, row 59, opens or closes fully in that one tick. The one-way mode of 5.2 is the only discontinuous one: at `:59 → :00` it changes 59 rows at once.
 
 The directions differ only in where the opening sits during an odd minute. With `same`, the open region is the suffix `[s, 59]`, shrinking from the origin; with `natural`, it is the prefix `[0, k−1]`, shrinking from the far end. With `cumulative` on, the lit region equals the open region in both. The choice is therefore aesthetic, not mechanical.
 
@@ -129,7 +129,16 @@ The directions differ only in where the opening sits during an odd minute. With 
 | High power | redrawn every second, per section 5 | per section 5 | colours as set |
 | Low power / always-on | not shown (a stale seconds display would mislead) | all `zipperColor`, zipper closed | colours as set |
 
-Redraw once a minute in low-power and always-on modes.
+Redraw once a minute in low-power and always-on modes. Draw nothing while the display is off.
+
+### 6.1 Always-on on AMOLED: the lit pixels swap
+
+An AMOLED watch shuts the screen off when more than 10 % of its pixels are lit, or when any pixel stays lit for 3 minutes. The closed zipper stands still, and so does the hour for an hour, so drawn as above they would trip it. On AMOLED only, therefore, always-on changes with every minute of absolute time:
+
+- **The zipper's lanes swap sides.** On odd minutes the even squares stand in lane B and the odd ones in lane A. The closed zipper keeps its look, and each of its pixels is lit one minute and dark the next.
+- **The numbers are drawn through a checkerboard**, every other pixel of them, the other half the next minute. They keep their colours and their places.
+
+So no pixel is lit two minutes running, and at most about 3 % of the screen is lit. MIP screens have no burn-in: there the table above holds as it stands.
 
 ## 7. Settings
 
@@ -148,11 +157,11 @@ Redraw once a minute in low-power and always-on modes.
 | `unzipGap` | 1–2 squares | 2 | optional | 2 |
 | `numberGap` | px (scaled to D) | 12 @ D=360 | optional | fixed |
 
-The Lite column lists the fixed values in the lite version, which are also the premium defaults. `axisDirection` inverts the axis for all three indicators together, because minutes and seconds share it. Hours are the primary indicator.
+The Lite column lists the fixed values in the lite version, which are also the premium defaults. `axisDirection` inverts the axis for all three indicators together, because minutes and seconds share it: square `i` sits at position `(59 − i) · S`, in its own lane, and a number at `min + max − pos`. Hours are the primary indicator.
 
 ## 8. Implementation notes
 
-- **Even square size.** The slider row moves each lane by `OPEN / 2`. With `unzipGap = 2`, that is `S / 2`, a whole pixel only when `S` is even. Choose `S = 2 · floor(D / 120)` and centre the zipper; the clipped ends absorb the remainder. For example, D=416 gives S=6, and D=454 gives S=6.
+- **Even square size.** The slider row moves each lane by `OPEN / 2`. With `unzipGap = 2`, that is `S / 2`, a whole pixel only when `S` is even. Choose `S = 2 · floor(D / 120)` and centre the zipper; the clipped ends absorb the remainder. For example, D=416 gives S=6, and D=454 gives S=6. Where `60 · S < D` nothing is clipped: the zipper is shorter than the diameter, and centred.
 - **Alignment.** Right-justify hours at `C − offset` (vertical). Space padding only aligns in a monospaced font. In the mockup, a figure space (U+2007) keeps the digit column fixed.
 - **Seconds updates.** Per-second redraws are only available in high-power mode, so seconds rendering is gated on it. If you use a partial-update path in low power, section 6 still applies: no seconds.
 - **Rollover.** Everything changes on the `:00` tick: the minute advances, and the zipper either snaps shut (`alternate` off) or turns around (`alternate` on). At `:59 → :00` of the hour, the minute number also jumps back to the start of the axis.

@@ -30,12 +30,19 @@
   .face {
     position: relative; width: 360px; height: 360px;
     border-radius: 50%; background: #000; border: 8px solid #2a2a2f; overflow: hidden;
+    box-sizing: content-box;   /* the screen is the full 360 px, inside the border */
   }
   .sq { position: absolute; }
   .num {
     position: absolute; font-size: 40px; line-height: 40px; font-weight: 700;
     font-variant-numeric: tabular-nums; white-space: pre;
   }
+  /* Every other pixel, the other half on odd minutes (DESIGN.md section 6.1). */
+  .checker0, .checker1 {
+    -webkit-mask: repeating-conic-gradient(#000 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+    mask: repeating-conic-gradient(#000 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+  }
+  .checker1 { -webkit-mask-position: 1px 0; mask-position: 1px 0; }
   .controls { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; max-width: 900px; }
   .ctl { display: flex; flex-direction: column; gap: 6px; }
   .ctl > span { font-size: 12px; color: var(--muted); }
@@ -89,6 +96,12 @@
           <button data-orient="horizontal">Horizontal</button>
         </div>
       </div>
+      <div class="ctl"><span>Axis direction</span>
+        <div style="display:flex; gap:8px;">
+          <button data-axis="normal">Normal</button>
+          <button data-axis="inverted">Inverted</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -140,33 +153,41 @@ function squareState(i, s, m, o) {
 // ---- rendering --------------------------------------------------------------
 function renderFace(el, h, m, s, o) {
   const vertical = o.orientation !== 'horizontal';
+  const inverted = o.axisDir === 'inverted';         // 0 at the bottom / right
+  // A number's place along the axis, from its range and its fraction of it.
+  const place = (min, max, f) => Math.round(inverted ? max - f * (max - min) : min + f * (max - min));
+  const num = o.burnIn ? `num checker${m % 2}` : 'num';
   let html = '';
 
   for (let i = 0; i < N; i++) {
-    const laneA = i % 2 === 0;                       // left / top lane
+    // Always-on on AMOLED: the lanes swap sides every minute, so that no pixel stays lit
+    // (DESIGN.md section 6.1).
+    const swap = !!o.burnIn && m % 2 === 1;
+    const laneA = (i % 2 === 0) !== swap;            // left / top lane
     const { shift, lit } = squareState(i, s, m, o);
     const across = laneA ? C - S - shift : C + shift;
-    const x = vertical ? across : i * S;
-    const y = vertical ? i * S : across;
+    const along = (inverted ? N - 1 - i : i) * S;
+    const x = vertical ? across : along;
+    const y = vertical ? along : across;
     html += `<div class="sq" style="left:${x}px;top:${y}px;width:${S}px;height:${S}px;`
           + `background:${lit ? COLORS.seconds : COLORS.zipper}"></div>`;
   }
 
   if (vertical) {
     const yMin = 24, yMax = D - 24 - FONT;
-    const hy = Math.round(yMin + (h / 23) * (yMax - yMin));
-    const my = Math.round(yMin + (m / 59) * (yMax - yMin));
-    html += `<div class="num" style="right:${D - (C - OFFSET)}px;top:${hy}px;`
+    const hy = place(yMin, yMax, h / 23);
+    const my = place(yMin, yMax, m / 59);
+    html += `<div class="${num}" style="right:${D - (C - OFFSET)}px;top:${hy}px;`
           + `text-align:right;color:${COLORS.hour}">${padSp(h)}</div>`;
-    html += `<div class="num" style="left:${C + OFFSET}px;top:${my}px;`
+    html += `<div class="${num}" style="left:${C + OFFSET}px;top:${my}px;`
           + `text-align:left;color:${COLORS.minute}">${pad2(m)}</div>`;
   } else {
     const xMin = 16, xMax = D - 16 - W;
-    const hx = Math.round(xMin + (h / 23) * (xMax - xMin));
-    const mx = Math.round(xMin + (m / 59) * (xMax - xMin));
-    html += `<div class="num" style="left:${hx}px;top:${C - OFFSET - FONT}px;width:${W}px;`
+    const hx = place(xMin, xMax, h / 23);
+    const mx = place(xMin, xMax, m / 59);
+    html += `<div class="${num}" style="left:${hx}px;top:${C - OFFSET - FONT}px;width:${W}px;`
           + `text-align:center;color:${COLORS.hour}">${padSp(h)}</div>`;
-    html += `<div class="num" style="left:${mx}px;top:${C + OFFSET}px;width:${W}px;`
+    html += `<div class="${num}" style="left:${mx}px;top:${C + OFFSET}px;width:${W}px;`
           + `text-align:center;color:${COLORS.minute}">${pad2(m)}</div>`;
   }
   el.innerHTML = html;
@@ -184,7 +205,7 @@ function modeLabel(m, o) {
 const live = {
   h: 0, m: 0, s: 0, running: true,
   cumulative: true, unzip: true, alternate: true,   // lite defaults
-  zipDir: 'natural', orientation: 'vertical'
+  zipDir: 'natural', orientation: 'vertical', axisDir: 'normal'
 };
 (function initNow() {
   const n = new Date();
@@ -208,6 +229,8 @@ function paintLive() {
     b.setAttribute('aria-pressed', String(live.zipDir === b.dataset.zip)));
   document.querySelectorAll('[data-orient]').forEach(b =>
     b.setAttribute('aria-pressed', String(live.orientation === b.dataset.orient)));
+  document.querySelectorAll('[data-axis]').forEach(b =>
+    b.setAttribute('aria-pressed', String(live.axisDir === b.dataset.axis)));
 }
 
 setInterval(() => {
@@ -236,6 +259,8 @@ document.querySelectorAll('[data-zip]').forEach(b =>
   b.onclick = () => { live.zipDir = b.dataset.zip; paintLive(); });
 document.querySelectorAll('[data-orient]').forEach(b =>
   b.onclick = () => { live.orientation = b.dataset.orient; paintLive(); });
+document.querySelectorAll('[data-axis]').forEach(b =>
+  b.onclick = () => { live.axisDir = b.dataset.axis; paintLive(); });
 
 inH.value = live.h; inM.value = live.m;
 paintLive();
@@ -252,7 +277,10 @@ const PANELS = [
   ['ZIPPING - NATURAL (odd minute)',
       { cumulative: true, unzip: true, alternate: true, zipDir: 'natural' }, [[6,15,8],[9,41,27],[18,45,52]]],
   ['HORIZONTAL',           { cumulative: true, unzip: true, orientation: 'horizontal' }, TIMES],
-  ['ALWAYS-ON / LOW POWER (no seconds)', { cumulative: true, unzip: true }, [[6,15,null],[12,30,null],[23,59,null]]]
+  ['INVERTED AXIS',        { cumulative: true, unzip: true, axisDir: 'inverted' }, TIMES],
+  ['LOW POWER, MIP (no seconds)', { cumulative: true, unzip: true }, [[6,15,null],[12,30,null],[23,59,null]]],
+  ['ALWAYS-ON, AMOLED (no seconds; pixels swap every minute)',
+      { cumulative: true, unzip: true, burnIn: true }, [[12,30,null],[12,31,null],[23,59,null]]]
 ];
 
 const statics = document.getElementById('statics');
@@ -266,7 +294,7 @@ for (const [title, opts, times] of PANELS) {
     cell.className = 'cell';
     const face = document.createElement('div');
     face.className = 'face';
-    renderFace(face, h, m, s, Object.assign({ orientation: 'vertical', alternate: false, zipDir: 'natural' }, opts));
+    renderFace(face, h, m, s, Object.assign({ orientation: 'vertical', axisDir: 'normal', alternate: false, zipDir: 'natural' }, opts));
     const cap = document.createElement('div');
     cap.className = 'caption';
     cap.textContent = s === null ? `${pad2(h)}:${pad2(m)}` : `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
