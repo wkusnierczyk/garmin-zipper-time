@@ -9,6 +9,9 @@ class LayoutTest {
 
     static const SIZES = [240, 260, 280, 360, 390, 416, 454, 466] as Array<Number>;
 
+    // Two digits' width in the tests at the mockup's size: the bitmap font's there.
+    static const CELL = 50;
+
     // Golden's four axes.
     static function settings(axis as Number) as Settings {
         var s = new Settings();
@@ -39,10 +42,18 @@ class LayoutTest {
             var hours = Golden.hours(axis);
             for (var h = 0; h < 24; h++) {
                 Test.assertEqualMessage(layout.along(h, 23), hours[h], "axis " + axis + ", hour " + h);
+                var at = layout.hour(h, CELL);
+                var across = Golden.ACROSS[axis];
+                Test.assertEqualMessage(at[0], (axis < 2) ? across[0] : hours[h] + (across[2] + CELL) / 2, "hour's x " + h);
+                Test.assertEqualMessage(at[1], (axis < 2) ? hours[h] : across[0], "hour's y " + h);
             }
             var minutes = Golden.minutes(axis);
             for (var m = 0; m < 60; m++) {
                 Test.assertEqualMessage(layout.along(m, 59), minutes[m], "axis " + axis + ", minute " + m);
+                var at = layout.minute(m, CELL);
+                var across = Golden.ACROSS[axis];
+                Test.assertEqualMessage(at[0], (axis < 2) ? across[1] + CELL : minutes[m] + (across[2] + CELL) / 2, "minute's x " + m);
+                Test.assertEqualMessage(at[1], (axis < 2) ? minutes[m] : across[1], "minute's y " + m);
             }
         }
         return true;
