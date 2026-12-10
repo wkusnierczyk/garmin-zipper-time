@@ -5,10 +5,9 @@ Compiling every product in manifest.xml would be fifty-odd builds of, mostly, th
 same inputs. Resource qualifiers resolve per deviceFamily, so within a family the
 compiler sees the same sources, the same bitmaps and the same layout; one product
 per family is the smallest set that still compiles every resolution and shape the
-face ships. Copied from Climber Time (wkusnierczyk/garmin-climber-time#5, there from
-wkusnierczyk/garmin-matrix-time#102), for the build job in .github/workflows/build.yml
-(wkusnierczyk/garmin-heartrate-time#11). The three editions share the set: tools/check-manifests.py holds the three
-manifests to one product list, so manifest.xml's is every edition's.
+face ships. Copied from Heartrate Time, for the build job in
+.github/workflows/build.yml. Both editions share the set: tools/check-manifests.py holds
+the two manifests to one product list.
 
 Families come from the SDK's own device definitions rather than from the
 resources-<shape>-<WxH>/ directory names, so a product added to the manifest is

@@ -1,5 +1,7 @@
 # Zipper Time
 
+[![build](https://github.com/wkusnierczyk/garmin-zipper-time/actions/workflows/build.yml/badge.svg)](https://github.com/wkusnierczyk/garmin-zipper-time/actions/workflows/build.yml)
+
 A Garmin Connect IQ watch face for round screens. A zipper runs along one diameter, with the hour on
 one side and the minute on the other, each placed along it in proportion to the time elapsed. The
 zipper's 60 squares show the seconds, by colour, by unzipping, or both.
