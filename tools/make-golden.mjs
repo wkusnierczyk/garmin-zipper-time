@@ -49,7 +49,12 @@ const layout = ([orientation, axisDir]) => {
     const { squares } = render(9, 14 + extra.odd, extra.s, { ...o, burnIn: extra.burnIn });
     return fold(squares.flatMap(q => [px(q, 'left'), px(q, 'top')]));
   };
+  // Across the axis: the hour's right edge and the minute's left one beside a vertical zipper,
+  // both boxes' tops beside a horizontal one; and a horizontal box's width.
+  const [hour, minute] = render(9, 14, 0, o).numbers;
+  const vertical = orientation === 'vertical';
   return {
+    across: vertical ? [D - px(hour, 'right'), px(minute, 'left'), 0] : [px(hour, 'top'), px(minute, 'top'), px(hour, 'width')],
     open: corners({ odd: 0, s: 27 }),
     swapped: corners({ odd: 1, s: null, burnIn: true }),
     hours: Array.from({ length: 24 }, (_, h) => px(render(h, 0, 0, o).numbers[0], along)),
@@ -100,6 +105,10 @@ ${cases('states', 'mode as Number, odd as Boolean', MODES.flatMap((m, i) => [
     // lanes swapped.
     const OPEN = ${JSON.stringify(layouts.map(l => l.open)).replaceAll(',', ', ')} as Array<Number>;
     const SWAPPED = ${JSON.stringify(layouts.map(l => l.swapped)).replaceAll(',', ', ')} as Array<Number>;
+
+    // Across the axis, for each: the hour's right edge and the minute's left one beside a vertical
+    // zipper, their boxes' tops beside a horizontal one, and a horizontal box's width.
+    const ACROSS = ${JSON.stringify(layouts.map(l => l.across)).replaceAll(',', ', ')} as Array<Array<Number>>;
 
     // Where each hour's and each minute's box starts along the axis.
 ${cases('hours', 'axis as Number', layouts.map((l, i) => [`axis == ${i}`, l.hours]))}

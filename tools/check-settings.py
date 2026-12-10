@@ -58,7 +58,12 @@ print("\nSETTINGS")
 table = re.findall(r'^\| `(\w+)` \|', read('design/DESIGN.md').split('## 7. Settings')[1].split('\n## ')[0], re.M)
 ok(table == keys, f"Options.KEYS must be the spec's table, in its order" + ('' if table == keys else f": {table} against {keys}"))
 colour_values = re.findall(r'0x[0-9A-F]{6}', re.search(r'const COLOURS = \[(.*?)\]', options, re.S).group(1))
-ok(len(colour_values) == len(colour_labels), "there must be a label for each colour")
+strings = dict(re.findall(r'<string id="(\w+)">([^<]*)</string>', read('resources/strings/strings.xml')))
+palette = [(name, '0x' + value) for name, value in
+           re.findall(r'([a-z]+(?: grey)?) `#([0-9A-F]{6})`', re.search(r'- \*\*Colours\*\*.*', read('design/DESIGN.md')).group(0))]
+got = [(strings.get(label, '').lower(), value) for label, value in zip(colour_labels, colour_values)]
+ok(got == palette and len(colour_values) == len(colour_labels), "each colour must have the spec's name and value"
+   + ('' if got == palette else f" (differ: {sorted(set(got) ^ set(palette))})"))
 for const, key in (('UNZIP_GAPS', 'unzipGap'), ('NUMBER_GAPS', 'numberGap')):
     n = len(re.search(rf'const {const} = \[(.*?)\]', options).group(1).split(','))
     ok(n == len(labels[key]), f"there must be a label for each of {const}")
@@ -83,9 +88,8 @@ ok(screen == want, "the phone's screen must have the menu's settings, in its ord
 lite = read('resources/properties/properties.xml')
 ok(not [k for k in keys if f'"{k}"' in lite], "Lite must declare none of them")
 ok(not glob.glob('resources/**/settings.xml', recursive=True), "Lite must have no phone settings screen")
-strings = set(re.findall(r'<string id="(\w+)">', read('resources/strings/strings.xml')))
 used = set(names.values()) | {label for group in labels.values() for label in group}
-ok(used <= strings, "every name and label must be in resources/strings" + ('' if used <= strings else f" (missing {used - strings})"))
+ok(used <= set(strings), "every name and label must be in resources/strings" + ('' if used <= set(strings) else f" (missing {used - set(strings)})"))
 
 print(f"\n{'ALL CONSISTENT' if not fail else f'{len(fail)} PROBLEM(S)'}\n")
 sys.exit(1 if fail else 0)
