@@ -82,6 +82,16 @@ jobs:
           openssl genrsa -out /tmp/ci_key.pem 4096
           openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/ci_key.pem -out /tmp/ci_key -nocrypt
 
+      # The checks job runs this too, but skips what needs the device definitions: that every
+      # product's screen has its own fonts.
+      - name: Check the fonts against the device definitions
+        shell: bash
+        env:
+          HOME: /root
+        run: |
+          make check-fonts | tee /tmp/fonts.log
+          ! grep -q SKIP /tmp/fonts.log
+
       # HOME: the image keeps the device definitions in root's home, and a container job runs
       # with HOME=/github/home. The device list is resolved into a variable first: read from a
       # process substitution, the script's failure would be discarded and the step would pass
