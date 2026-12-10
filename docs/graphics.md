@@ -1,7 +1,10 @@
 # Graphics
 
-The launcher icons and the store covers. Nothing here is drawn by hand: `tools/launcher_icon.py` draws
-the face's own zipper, half open, with every edge on a whole pixel at every size.
+The launcher icons, the store covers, and the images of the store gallery and the README. Nothing here
+is drawn by hand.
+
+`tools/launcher_icon.py` draws the icons and the covers: the face's own zipper, half open, with every
+edge on a whole pixel at every size.
 
 ```sh
 make icons         # the icons, their mapping in monkey.jungle, the table below and the store covers
@@ -92,3 +95,17 @@ Each supported product is mapped to the icon its device asks for
 
 500 x 500, the same drawing: `store/lite/graphics/ZipperTimeCover.png`, and
 `store/premium/graphics/ZipperTimePremiumCover.png` with the family's gold star.
+
+## Gallery and README images
+
+```sh
+make graphics        # store/<edition>/graphics/<App>1.png and on, from the face itself
+make check-capture   # that the capture build still compiles
+```
+
+Each image is the face's own code running in the Connect IQ simulator, in the container CI uses, so it
+needs Docker and nothing else. `tools/make-graphics.py` lists the moments and, for Premium, the
+settings. The capture build (`graphics.jungle`, `capture/`) fixes the clock, so the same face gives the
+same images; run it again whenever what the face draws changes.
+
+The store also takes a hero image, 1440 x 720, which is not made yet.

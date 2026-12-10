@@ -10,6 +10,12 @@ Status: in development; not in the Connect IQ store yet.
 
 ## The face
 
+<p>
+<img src="store/lite/graphics/ZipperTime1.png" width="200" alt="10:08:36, the zipper opening from the top">
+<img src="store/lite/graphics/ZipperTime2.png" width="200" alt="18:45:22, the zipper closing from the bottom">
+<img src="store/lite/graphics/ZipperTime4.png" width="200" alt="10:08 in always-on, the zipper closed and grey">
+</p>
+
 - **The hour**, red, left of the zipper, and **the minute**, white, right of it. The day runs down the
   screen: midnight at the top, 23 at the bottom, and minutes 0 to 59 likewise. The time is always in
   24 hours, since the hour's place is its share of the day.
@@ -24,6 +30,13 @@ Status: in development; not in the Connect IQ store yet.
 
 **Lite** is free, and draws the face as above. **Premium** adds the settings, in the Connect IQ phone app
 and on the watch (*Customize*, with the face selected); until one is changed, it looks exactly like Lite.
+
+<p>
+<img src="store/premium/graphics/ZipperTimePremium1.png" width="200" alt="The horizontal zipper, the hour above and the minute below">
+<img src="store/premium/graphics/ZipperTimePremium2.png" width="200" alt="A light blue hour and blue seconds">
+<img src="store/premium/graphics/ZipperTimePremium3.png" width="200" alt="Horizontal, the seconds by colour alone, without unzipping">
+<img src="store/premium/graphics/ZipperTimePremium4.png" width="200" alt="Midnight at the bottom, the seconds by unzipping alone">
+</p>
 
 | Setting | Values | Default |
 |:--|:--|:--|

@@ -1,0 +1,20 @@
+The time as a zipper, your way.
+
+A zipper runs across the screen, with the hour on one side and the minute on the other. Each one's place along it is how far the day, or the hour, has come. The zipper's 60 squares are the seconds: it opens a square a second, turning orange as it goes, and the next minute closes it again.
+
+Zipper Time Premium is Zipper Time with settings, on the watch (Customize) and in the Connect IQ app:
+
+- a vertical or a horizontal zipper;
+- the seconds by colour, by unzipping, both, or a single square;
+- closing the way it opened, back again, or snapping shut on the minute;
+- midnight at the top or the bottom, the left or the right;
+- thirteen colours each for the hour, the minute, the zipper and the seconds;
+- how wide the zipper opens, and how far the numbers stand from it.
+
+With your wrist down the zipper is closed and only the hour and the minute change.
+
+The time is always in 24 hours, since the hour's place is its part of the day. No permissions are asked for.
+
+For round watches, AMOLED and MIP.
+
+Font credit: the numbers are drawn in Space Mono. Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono), licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). The licence is in the app: Customize, About.
